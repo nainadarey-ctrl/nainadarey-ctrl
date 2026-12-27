@@ -1,5 +1,5 @@
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/header-light.svg"><img alt="Naina Darey (nainadarey-ctrl) — Full Stack Developer building modern web applications, cinematic portfolio websites, e-commerce experiences and automation solutions. Based in Jaipur, India." src="profile/cards/header-dark.svg" width="100%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/header-light.svg"><img alt="Naina Darey (nainadarey-ctrl) — Full Stack Developer building modern web applications, cinematic portfolio websites, e-commerce experiences and automation solutions. Based in Haryana, India." src="profile/cards/header-dark.svg" width="100%"></picture>
 </p>
 
 <p align="center">
