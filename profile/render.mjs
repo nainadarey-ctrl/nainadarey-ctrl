@@ -821,7 +821,7 @@ ${divider}
     <rect x="0" y="1" width="14" height="14" rx="3" fill="${p.surface}" stroke="${p.accent}" stroke-width="1.2"/>
     <rect x="4.5" y="5.5" width="5" height="5" rx="1" fill="${p.accent}"/>
     <text class="mono" x="22" y="13" font-size="13.5" font-weight="700" fill="${p.text}">${escapeXml(config.location)}</text>
-    <text class="mono" x="150" y="13" font-size="13" fill="${p.muted}">·  ${escapeXml(config.fullName)}</text>
+    <text class="mono" x="${Math.round(22 + config.location.length * 8.4 + 14)}" y="13" font-size="13" fill="${p.muted}">·  ${escapeXml(config.fullName)}</text>
   </g>
 </g>`;
 
