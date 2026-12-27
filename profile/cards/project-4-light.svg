@@ -125,20 +125,20 @@
 }
   </style>
   
-<rect x="0.5" y="0.5" width="629" height="213" rx="16" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/><rect x="24" y="0" width="10" height="3" rx="1" fill="#0E7490" opacity="0.95"/><rect x="38" y="0" width="10" height="3" rx="1" fill="#0E7490" opacity="0.89"/><rect x="52" y="0" width="10" height="3" rx="1" fill="#0891B2" opacity="0.83"/><rect x="66" y="0" width="10" height="3" rx="1" fill="#06B6D4" opacity="0.77"/><rect x="80" y="0" width="10" height="3" rx="1" fill="#22D3EE" opacity="0.71"/><rect x="94" y="0" width="10" height="3" rx="1" fill="#67E8F9" opacity="0.65"/><rect x="108" y="0" width="10" height="3" rx="1" fill="#A5F3FC" opacity="0.59"/><rect x="122" y="0" width="10" height="3" rx="1" fill="#CFFAFE" opacity="0.53"/>
+<rect x="0.5" y="0.5" width="629" height="213" rx="16" fill="#FFF7FA" stroke="#F3D1DF" stroke-width="1"/><rect x="24" y="0" width="10" height="3" rx="1" fill="#831843" opacity="0.95"/><rect x="38" y="0" width="10" height="3" rx="1" fill="#831843" opacity="0.89"/><rect x="52" y="0" width="10" height="3" rx="1" fill="#C81E68" opacity="0.83"/><rect x="66" y="0" width="10" height="3" rx="1" fill="#EC4899" opacity="0.77"/><rect x="80" y="0" width="10" height="3" rx="1" fill="#F472B6" opacity="0.71"/><rect x="94" y="0" width="10" height="3" rx="1" fill="#F9A8D4" opacity="0.65"/><rect x="108" y="0" width="10" height="3" rx="1" fill="#FBCFE8" opacity="0.59"/><rect x="122" y="0" width="10" height="3" rx="1" fill="#FCE7F3" opacity="0.53"/>
 <g class="pc-main">
   <g transform="translate(28, 22)">
-    <rect x="0" y="0" width="22" height="22" rx="5" fill="#FFFFFF" stroke="#0891B2" stroke-width="1.2"/>
-    <rect x="6" y="6" width="10" height="10" rx="2" fill="#0891B2"/>
+    <rect x="0" y="0" width="22" height="22" rx="5" fill="#FFFFFF" stroke="#DB2777" stroke-width="1.2"/>
+    <rect x="6" y="6" width="10" height="10" rx="2" fill="#DB2777"/>
   </g>
-  <text class="mono" x="62" y="38" font-size="16" font-weight="700" fill="#0F172A">the-202-cafe-and-kitchen</text>
-  <rect class="pr0" x="476" y="24" width="12" height="12" rx="2.5" fill="#0891B2" opacity="0.42"/><rect class="pr1" x="492" y="24" width="12" height="12" rx="2.5" fill="#0891B2" opacity="0.71"/><rect class="pr2" x="508" y="24" width="12" height="12" rx="2.5" fill="#67E8F9" opacity="0.37"/><rect class="pr3" x="524" y="24" width="12" height="12" rx="2.5" fill="#22D3EE" opacity="0.65"/><rect class="pr4" x="540" y="24" width="12" height="12" rx="2.5" fill="#0E7490" opacity="0.53"/><rect class="pr5" x="556" y="24" width="12" height="12" rx="2.5" fill="#0891B2" opacity="0.89"/><rect class="pr6" x="572" y="24" width="12" height="12" rx="2.5" fill="#0E7490" opacity="0.73"/><rect class="pr7" x="588" y="24" width="12" height="12" rx="2.5" fill="#0891B2" opacity="0.51"/>
-  <line x1="28" y1="58" x2="602" y2="58" stroke="#E2E8F0" stroke-width="1"/>
-  <text class="mono" x="28" y="84" font-size="13" fill="#64748B">Editorial website for The 202 Cafe &amp; Kitchen, Bake House &amp;</text><text class="mono" x="28" y="105" font-size="13" fill="#64748B">Eden in Jaipur.</text>
-  <rect x="28" y="132" width="60" height="24" rx="5" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/><text class="mono" x="58.0" y="148" font-size="11.5" font-weight="700" text-anchor="middle" fill="#0891B2">React</text><rect x="98" y="132" width="54" height="24" rx="5" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/><text class="mono" x="125.0" y="148" font-size="11.5" font-weight="700" text-anchor="middle" fill="#0891B2">Vite</text><rect x="162" y="132" width="54" height="24" rx="5" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/><text class="mono" x="189.0" y="148" font-size="11.5" font-weight="700" text-anchor="middle" fill="#0891B2">CSS</text>
-  <line x1="28" y1="170" x2="602" y2="170" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 5"/>
+  <text class="mono" x="62" y="38" font-size="16" font-weight="700" fill="#1F1019">the-202-cafe-and-kitchen</text>
+  <rect class="pr0" x="476" y="24" width="12" height="12" rx="2.5" fill="#C81E68" opacity="0.42"/><rect class="pr1" x="492" y="24" width="12" height="12" rx="2.5" fill="#C81E68" opacity="0.71"/><rect class="pr2" x="508" y="24" width="12" height="12" rx="2.5" fill="#F9A8D4" opacity="0.37"/><rect class="pr3" x="524" y="24" width="12" height="12" rx="2.5" fill="#F472B6" opacity="0.65"/><rect class="pr4" x="540" y="24" width="12" height="12" rx="2.5" fill="#831843" opacity="0.53"/><rect class="pr5" x="556" y="24" width="12" height="12" rx="2.5" fill="#C81E68" opacity="0.89"/><rect class="pr6" x="572" y="24" width="12" height="12" rx="2.5" fill="#831843" opacity="0.73"/><rect class="pr7" x="588" y="24" width="12" height="12" rx="2.5" fill="#C81E68" opacity="0.51"/>
+  <line x1="28" y1="58" x2="602" y2="58" stroke="#F3D1DF" stroke-width="1"/>
+  <text class="mono" x="28" y="84" font-size="13" fill="#7A5268">Editorial website for The 202 Cafe &amp; Kitchen, Bake House &amp;</text><text class="mono" x="28" y="105" font-size="13" fill="#7A5268">Eden in Jaipur.</text>
+  <rect x="28" y="132" width="60" height="24" rx="5" fill="#FFFFFF" stroke="#F3D1DF" stroke-width="1"/><text class="mono" x="58.0" y="148" font-size="11.5" font-weight="700" text-anchor="middle" fill="#DB2777">React</text><rect x="98" y="132" width="54" height="24" rx="5" fill="#FFFFFF" stroke="#F3D1DF" stroke-width="1"/><text class="mono" x="125.0" y="148" font-size="11.5" font-weight="700" text-anchor="middle" fill="#DB2777">Vite</text><rect x="162" y="132" width="54" height="24" rx="5" fill="#FFFFFF" stroke="#F3D1DF" stroke-width="1"/><text class="mono" x="189.0" y="148" font-size="11.5" font-weight="700" text-anchor="middle" fill="#DB2777">CSS</text>
+  <line x1="28" y1="170" x2="602" y2="170" stroke="#F3D1DF" stroke-width="1" stroke-dasharray="3 5"/>
   <rect x="28" y="183" width="11" height="11" rx="2.5" fill="#F7DF1E"/>
-  <text class="mono" x="46" y="193" font-size="12" font-weight="700" fill="#0F172A">JavaScript</text>
-  <text class="mono" x="602" y="193" font-size="12" font-weight="700" text-anchor="end" fill="#0891B2">View repo ↗</text>
+  <text class="mono" x="46" y="193" font-size="12" font-weight="700" fill="#1F1019">JavaScript</text>
+  <text class="mono" x="602" y="193" font-size="12" font-weight="700" text-anchor="end" fill="#DB2777">View repo ↗</text>
 </g>
 </svg>

@@ -517,75 +517,120 @@ function cardFrame(width, height, p, { rx = 16, showTopBar = true, barSquares = 
   return parts.join("");
 }
 
-// ---------- Avatar 40x40 pixelization ----------
+function getBrandIconColor(slug, mode, fallbackColor) {
+  const si = ICON_BY_SLUG.get(slug);
+  if (!si?.hex) return fallbackColor;
+  const hex = `#${si.hex}`;
+  const r = parseInt(hex.slice(1, 3), 16);
+  const g = parseInt(hex.slice(3, 5), 16);
+  const b = parseInt(hex.slice(5, 7), 16);
+  const lum = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  // Lift very dark brand icons (Next.js, Express, GitHub) on dark cards
+  if (mode === "dark" && lum < 45) return "#FCE7F3";
+  // Darken ultra-light brand icons on light cards
+  if (mode === "light" && lum > 235) return "#1F1019";
+  return hex;
+}
+
+// ---------- Avatar 40x40 pixelization (flood-filled bg + natural contrast) ----------
 async function computePortraitGrid(avatarPath, gridSize = 40) {
   const fullPath = path.resolve(ROOT, avatarPath);
   const meta = await sharp(fullPath).metadata();
   const w = meta.width;
   const h = meta.height;
 
-  // Crop cleanly around the face inside the circular frame (avatar is 1314x1197)
-  // Avoid outer pure-black bezel while keeping full hair, face, eyes, and shoulders
-  const cropSide = Math.round(Math.min(w, h) * 0.68);
-  const left = Math.max(0, Math.min(w - cropSide, Math.round(w * 0.24)));
-  const top = Math.max(0, Math.min(h - cropSide, Math.round(h * 0.03)));
+  // Tight portrait crop centered cleanly on Naina's face, hair crown, eyes, and smile
+  const cropSide = Math.round(Math.min(w, h) * 0.62);
+  const left = Math.max(0, Math.min(w - cropSide, Math.round(w * 0.27)));
+  const top = Math.max(0, Math.min(h - cropSide, Math.round(h * 0.05)));
   const origCx = w * 0.5;
   const origCy = h * 0.5;
   const bezelRadius = Math.min(w, h) * 0.482;
 
   const { data } = await sharp(fullPath)
     .extract({ left, top, width: cropSide, height: cropSide })
+    .sharpen({ sigma: 0.9, m1: 0.8, m2: 1.8 })
     .resize(gridSize, gridSize, { fit: "cover", kernel: sharp.kernel.lanczos3 })
     .removeAlpha()
     .raw()
     .toBuffer({ resolveWithObject: true });
 
+  // Flood-fill neutral white studio background & outer circular bezel from crop edges
+  // so interior face catchlights (eyes, nose bridge, cheek highlights) stay completely intact!
+  const isBg = new Uint8Array(gridSize * gridSize);
+  const isBgCandidate = (row, col) => {
+    const idx = (row * gridSize + col) * 3;
+    const r = data[idx];
+    const g = data[idx + 1];
+    const b = data[idx + 2];
+    const ox = left + ((col + 0.5) / gridSize) * cropSide;
+    const oy = top + ((row + 0.5) / gridSize) * cropSide;
+    if (Math.hypot(ox - origCx, oy - origCy) > bezelRadius) return true;
+    const lum = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    const sat = Math.max(r, g, b) - Math.min(r, g, b);
+    return lum > 240 && sat < 14;
+  };
+
+  const queue = [];
+  for (let i = 0; i < gridSize; i += 1) {
+    for (const [r, c] of [
+      [0, i],
+      [gridSize - 1, i],
+      [i, 0],
+      [i, gridSize - 1],
+    ]) {
+      const k = r * gridSize + c;
+      if (!isBg[k] && isBgCandidate(r, c)) {
+        isBg[k] = 1;
+        queue.push([r, c]);
+      }
+    }
+  }
+  while (queue.length > 0) {
+    const [r, c] = queue.pop();
+    for (const [dr, dc] of [
+      [1, 0],
+      [-1, 0],
+      [0, 1],
+      [0, -1],
+    ]) {
+      const nr = r + dr;
+      const nc = c + dc;
+      if (nr < 0 || nr >= gridSize || nc < 0 || nc >= gridSize) continue;
+      const k = nr * gridSize + nc;
+      if (!isBg[k] && isBgCandidate(nr, nc)) {
+        isBg[k] = 1;
+        queue.push([nr, nc]);
+      }
+    }
+  }
+
   const cells = [];
   const luminances = [];
-
   for (let row = 0; row < gridSize; row += 1) {
     for (let col = 0; col < gridSize; col += 1) {
-      const idx = (row * gridSize + col) * 3;
-      const r = data[idx];
-      const g = data[idx + 1];
-      const b = data[idx + 2];
-
-      // Map pixel back to original image coordinates to exclude circular black bezel cleanly
-      const ox = left + ((col + 0.5) / gridSize) * cropSide;
-      const oy = top + ((row + 0.5) / gridSize) * cropSide;
-      const origDist = Math.hypot(ox - origCx, oy - origCy);
-
-      // Softly trim extreme corners of the 40x40 square into a polished rounded badge silhouette
-      const nx = (col + 0.5) / gridSize - 0.5;
-      const ny = (row + 0.5) / gridSize - 0.5;
-      const dist = Math.hypot(nx, ny);
-
-      const isWhiteBg = r > 236 && g > 236 && b > 236;
-      const isOutsideBezel = origDist > bezelRadius;
-      const isNearBezelDark = origDist > bezelRadius - 24 && r < 45 && g < 45 && b < 45;
-      const cornerClip = Math.abs(nx) > 0.43 && Math.abs(ny) > 0.43 && dist > 0.62;
-
-      if (isWhiteBg || isOutsideBezel || isNearBezelDark || cornerClip) {
+      const k = row * gridSize + col;
+      if (isBg[k]) {
         cells.push({ row, col, empty: true, lum: 0 });
       } else {
-        const lum = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+        const idx = k * 3;
+        const lum = 0.2126 * data[idx] + 0.7152 * data[idx + 1] + 0.0722 * data[idx + 2];
         luminances.push(lum);
         cells.push({ row, col, empty: false, lum });
       }
     }
   }
 
-  // Percentile contrast stretch so all 7 shades carry crisp facial detail
   const sorted = [...luminances].sort((a, b) => a - b);
-  const low = sorted[Math.floor(sorted.length * 0.04)] ?? 15;
-  const high = sorted[Math.floor(sorted.length * 0.96)] ?? 230;
-  const span = Math.max(40, high - low);
+  const low = sorted[Math.floor(sorted.length * 0.02)] ?? 10;
+  const high = sorted[Math.floor(sorted.length * 0.995)] ?? 248;
+  const span = Math.max(50, high - low);
 
   return cells.map((cell) => {
     if (cell.empty) return { ...cell, shadeIndex: -1 };
     const norm = Math.max(0, Math.min(1, (cell.lum - low) / span));
-    // Slight gamma to keep eyes/brows distinct while brightening face midtones
-    const toned = Math.pow(norm, 0.92);
+    // Natural portrait gamma so mid-skin keeps rich pink gradients and highlights pop cleanly
+    const toned = Math.pow(norm, 1.38);
     const shadeIndex = Math.max(0, Math.min(6, Math.round(toned * 6)));
     return { ...cell, shadeIndex };
   });
@@ -598,17 +643,17 @@ async function renderHeaderCard(config, portraitCells, mode) {
   const H = 420;
   const isDark = mode === "dark";
 
-  // Left: 40x40 portrait
+  // Left: 40x40 portrait (tight cell gap for crisp, photographic square-grid portrait)
   const grid = 40;
-  const cell = 7.6;
-  const gap = 1.4;
+  const cell = 8.1;
+  const gap = 0.9;
   const pitch = cell + gap;
-  const pSize = grid * pitch - gap; // 358.6
+  const pSize = grid * pitch - gap; // 359.1
   const pX = 48;
   const pY = Math.round((H - pSize) / 2);
 
   const portraitNodes = [];
-  // Subtle rounded frame backdrop behind portrait squares
+  // Subtle frame backdrop behind portrait squares
   portraitNodes.push(
     `<rect x="${pX - 10}" y="${pY - 10}" width="${(pSize + 20).toFixed(1)}" height="${(pSize + 20).toFixed(1)}" rx="14" fill="${p.surface}" stroke="${p.border}" stroke-width="1"/>`
   );
@@ -618,17 +663,17 @@ async function renderHeaderCard(config, portraitCells, mode) {
     const y = pY + item.row * pitch;
     if (item.empty) {
       portraitNodes.push(
-        `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${cell}" height="${cell}" rx="1.6" fill="${p.emptyCell}" opacity="${isDark ? "0.45" : "0.55"}"/>`
+        `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${cell}" height="${cell}" rx="1.4" fill="${p.emptyCell}" opacity="${isDark ? "0.42" : "0.55"}"/>`
       );
       continue;
     }
-    // In dark mode: shade 0=deepest cyan (hair/eyes), shade 6=brightest cyan (skin/highlights)
-    // In light mode: invert index so dark hair/eyes use deep saturated cyan (index 6) and skin uses light cyan (index 0..2)
+    // Dark mode: 0=deepest plum-pink (hair/eyes), 6=luminous blush pink (skin highlights)
+    // Light mode: invert so hair/eyes use deep berry pink and skin highlights use soft pale pink
     const idx = isDark ? item.shadeIndex : 6 - item.shadeIndex;
     const fill = p.shades[idx];
     const wave = Math.min(23, Math.floor(((item.row + item.col) / ((grid - 1) * 2)) * 24));
     portraitNodes.push(
-      `<rect class="wp${wave}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${cell}" height="${cell}" rx="1.8" fill="${fill}"/>`
+      `<rect class="wp${wave}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${cell}" height="${cell}" rx="1.5" fill="${fill}"/>`
     );
   }
 
@@ -962,7 +1007,7 @@ async function renderStackCard(config, mode) {
     nodes.push(
       `<rect x="${iconX - 8}" y="${iconY - 8}" width="${iconSize + 16}" height="${iconSize + 16}" rx="10" fill="${p.bg}" stroke="${p.border}" stroke-width="1" opacity="0.85"/>`
     );
-    nodes.push(renderIconSvg(item.slug, iconX, iconY, iconSize, p.accent));
+    nodes.push(renderIconSvg(item.slug, iconX, iconY, iconSize, getBrandIconColor(item.slug, mode, p.accent)));
     nodes.push(
       `<text class="mono" x="${x + tileW / 2}" y="${y + tileH - 16}" font-size="12" font-weight="700" text-anchor="middle" fill="${p.text}">${escapeXml(item.name)}</text>`
     );
@@ -1388,7 +1433,7 @@ async function renderStreakCard(config, data, mode) {
   animation: sk${idx} ${LOOP_SECONDS}s ease-out infinite;
 }`);
     streakNodes.push(
-      `<rect class="sk${idx}" x="${pt.x - 1.5}" y="${pt.y - 1.5}" width="${cell + 3}" height="${cell + 3}" rx="4.5" fill="none" stroke="${isDark ? "#67E8F9" : "#0E7490"}" stroke-width="2.2"/>`
+      `<rect class="sk${idx}" x="${pt.x - 1.5}" y="${pt.y - 1.5}" width="${cell + 3}" height="${cell + 3}" rx="4.5" fill="none" stroke="${isDark ? "#FBCFE8" : "#831843"}" stroke-width="2.2"/>`
     );
   });
 
