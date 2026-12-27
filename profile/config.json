@@ -1,0 +1,154 @@
+{
+  "username": "nainadarey-ctrl",
+  "fullName": "Naina Darey",
+  "headerName": "NAINA",
+  "role": "Full Stack Developer building modern web applications, cinematic portfolio websites, e-commerce experiences and automation solutions.",
+  "roleLines": [
+    "Full Stack Developer building modern web applications,",
+    "cinematic portfolio websites, e-commerce experiences",
+    "and automation solutions."
+  ],
+  "location": "Jaipur, India",
+  "avatar": "profile/avatar.jpg",
+  "branch": "main",
+  "email": "",
+  "aboutCommits": [
+    {
+      "date": "2026-12-27",
+      "tag": "feat",
+      "message": "Building modern web experiences, interactive interfaces and automation solutions."
+    },
+    {
+      "date": "2026-12-05",
+      "tag": "exp",
+      "message": "Exploring new technologies, full-stack development and advanced web experiences."
+    },
+    {
+      "date": "2026-11-23",
+      "tag": "ship",
+      "message": "Shipped modern cafe website projects and continued developing real-world web solutions."
+    },
+    {
+      "date": "2024-06-10",
+      "tag": "init",
+      "message": "Started my development journey in 2024 and have been continuously building and learning."
+    }
+  ],
+  "techStack": [
+    { "name": "JavaScript", "slug": "javascript" },
+    { "name": "TypeScript", "slug": "typescript" },
+    { "name": "Python", "slug": "python" },
+    { "name": "Java", "slug": "openjdk" },
+    { "name": "C", "slug": "c" },
+    { "name": "C++", "slug": "cplusplus" },
+    { "name": "React", "slug": "react" },
+    { "name": "Next.js", "slug": "nextdotjs" },
+    { "name": "Node.js", "slug": "nodedotjs" },
+    { "name": "Express.js", "slug": "express" },
+    { "name": "MongoDB", "slug": "mongodb" },
+    { "name": "PostgreSQL", "slug": "postgresql" },
+    { "name": "Tailwind CSS", "slug": "tailwindcss" },
+    { "name": "HTML5", "slug": "html5" },
+    { "name": "CSS3", "slug": "css" },
+    { "name": "Git", "slug": "git" }
+  ],
+  "projects": [
+    {
+      "name": "auric-cafe-jaipur",
+      "url": "https://github.com/nainadarey-ctrl/auric-cafe-jaipur",
+      "description": "Dark-luxury cinematic hospitality website for Auric Cafe, Malviya Nagar, Jaipur.",
+      "language": "TypeScript",
+      "languageColor": "#3178C6",
+      "tags": ["Next.js", "Tailwind CSS", "GSAP"]
+    },
+    {
+      "name": "gym-automation-pro",
+      "url": "https://github.com/nainadarey-ctrl/gym-automation-pro",
+      "description": "3D gym management frontend showcase with WebGL scenes and analytics charts.",
+      "language": "TypeScript",
+      "languageColor": "#3178C6",
+      "tags": ["Next.js", "Three.js", "Framer Motion"]
+    },
+    {
+      "name": "roastro-coffee-house",
+      "url": "https://github.com/nainadarey-ctrl/roastro-coffee-house",
+      "description": "Editorial luxury website for Roastro Coffee House with interactive menu filtering.",
+      "language": "TypeScript",
+      "languageColor": "#3178C6",
+      "tags": ["React", "Tailwind CSS", "Vite"]
+    },
+    {
+      "name": "the-202-cafe-and-kitchen",
+      "url": "https://github.com/nainadarey-ctrl/the-202-cafe-and-kitchen",
+      "description": "Editorial website for The 202 Cafe & Kitchen, Bake House & Eden in Jaipur.",
+      "language": "JavaScript",
+      "languageColor": "#F7DF1E",
+      "tags": ["React", "Vite", "CSS"]
+    }
+  ],
+  "socials": [
+    {
+      "name": "Instagram",
+      "handle": "@codexverse.studio",
+      "url": "https://www.instagram.com/codexverse.studio/",
+      "slug": "instagram"
+    },
+    {
+      "name": "GitHub",
+      "handle": "@nainadarey-ctrl",
+      "url": "https://github.com/nainadarey-ctrl",
+      "slug": "github"
+    },
+    {
+      "name": "LinkedIn",
+      "handle": "",
+      "url": "",
+      "slug": "linkedin"
+    },
+    {
+      "name": "Email",
+      "handle": "",
+      "url": "",
+      "slug": "mail"
+    }
+  ],
+  "theme": {
+    "accent": "#06B6D4",
+    "dark": {
+      "bg": "#0B1120",
+      "surface": "#1E293B",
+      "border": "#334155",
+      "text": "#E2E8F0",
+      "muted": "#94A3B8",
+      "accent": "#06B6D4",
+      "emptyCell": "#162032",
+      "shades": [
+        "#164E63",
+        "#155E75",
+        "#0E7490",
+        "#0891B2",
+        "#06B6D4",
+        "#22D3EE",
+        "#67E8F9"
+      ]
+    },
+    "light": {
+      "bg": "#F8FAFC",
+      "surface": "#FFFFFF",
+      "border": "#E2E8F0",
+      "text": "#0F172A",
+      "muted": "#64748B",
+      "accent": "#0891B2",
+      "emptyCell": "#E8EEF5",
+      "shades": [
+        "#CFFAFE",
+        "#A5F3FC",
+        "#67E8F9",
+        "#22D3EE",
+        "#06B6D4",
+        "#0891B2",
+        "#0E7490"
+      ]
+    }
+  }
+}

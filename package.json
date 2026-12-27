@@ -1,0 +1,21 @@
+{
+  "name": "nainadarey-ctrl-profile",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Animated square-grid GitHub profile README cards for Naina Darey",
+  "scripts": {
+    "fetch": "node profile/fetch.mjs",
+    "render": "node profile/render.mjs",
+    "build": "node profile/fetch.mjs && node profile/render.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@fontsource/jetbrains-mono": "6.0.1",
+    "sharp": "0.35.6",
+    "simple-icons": "16.42.0",
+    "subset-font": "2.10.0"
+  }
+}
